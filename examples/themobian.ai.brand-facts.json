@@ -1,0 +1,33 @@
+{
+  "bfp_version": "2026-07-30",
+  "updated": "2026-07-30T09:00:00Z",
+  "brand": {
+    "name": "Mobian AI",
+    "domain": "themobian.ai",
+    "description": "Brand intelligence and creative analytics platform serving publishers and advertisers.",
+    "contact": "https://themobian.ai"
+  },
+  "facts": [
+    {
+      "id": "ceo",
+      "category": "leadership",
+      "statement": "Jonah Goodhart is Co-Founder and CEO of Mobian AI.",
+      "as_of": "2026-07-30",
+      "source": "brand-declared"
+    },
+    {
+      "id": "platform",
+      "category": "products",
+      "statement": "Mobian AI provides brand intelligence and creative analytics for publishers and advertisers.",
+      "as_of": "2026-07-30",
+      "source": "brand-declared"
+    },
+    {
+      "id": "domain",
+      "category": "identity",
+      "statement": "themobian.ai is the official domain of Mobian AI.",
+      "as_of": "2026-07-30",
+      "source": "brand-declared"
+    }
+  ]
+}
