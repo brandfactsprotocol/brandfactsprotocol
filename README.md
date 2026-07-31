@@ -4,7 +4,7 @@ Specification and documentation for the Brand Facts Protocol (BFP).
 
 BFP is an open standard for publishing verifiable brand facts that AI systems can read. A brand serves one machine-readable file of sourced, timestamped facts about itself from its own domain. AI applications, agents, and answer engines read the file instead of reconstructing brand facts from scraped copy.
 
-**Status: v0.1 draft (2026-07-30). Open for comment.**
+**Status: v0.1 draft (2026-07-30). A v0.2 schema proposal is open for comment.**
 
 ## The file
 
@@ -58,8 +58,8 @@ Domain control is the authentication. Only the party that controls the domain ca
 
 ## Repository contents
 
-- [specification/](specification/) - versioned protocol specification
-- [schema/](schema/) - JSON Schema for brand-facts files
+- [specification/](specification/) - versioned protocol specifications, including the [v0.2 proposal](specification/2026-07-31/spec.md)
+- [schema/](schema/) - JSON Schemas, including the [v0.2 proposal](schema/2026-07-31/brand-facts.schema.json)
 - [examples/](examples/) - published example files
 - [docs/](docs/) - documentation source for brandfactsprotocol.ai
 

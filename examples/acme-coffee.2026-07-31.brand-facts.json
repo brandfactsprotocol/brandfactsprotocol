@@ -1,0 +1,103 @@
+{
+  "bfp_version": "2026-07-31",
+  "updated": "2026-07-31T09:00:00Z",
+  "brand": {
+    "id": "brand:acme-coffee",
+    "name": "Acme Coffee Co.",
+    "domain": "acmecoffee.example",
+    "description": "Specialty coffee roaster.",
+    "contact": "https://acmecoffee.example/contact"
+  },
+  "entities": [
+    {
+      "id": "product:house-subscription",
+      "type": "product",
+      "name": "House Coffee Subscription",
+      "canonical_url": "https://acmecoffee.example/subscriptions/house",
+      "status": "active",
+      "as_of": "2026-07-31T09:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "sku",
+          "value": "HOUSE-SUB"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact:founded",
+      "subject": "brand:acme-coffee",
+      "property": "https://schema.org/foundingDate",
+      "value": "2012",
+      "statement": "Acme Coffee Co. was founded in 2012.",
+      "status": "active",
+      "category": "history",
+      "as_of": "2026-07-31T09:00:00Z",
+      "provenance": {
+        "type": "publisher",
+        "evidence_urls": [
+          "https://acmecoffee.example/about"
+        ]
+      }
+    },
+    {
+      "id": "fact:house-subscription-price",
+      "subject": "product:house-subscription",
+      "property": "https://schema.org/price",
+      "value": 24,
+      "statement": "The House Coffee Subscription costs 24 USD per shipment.",
+      "status": "active",
+      "category": "pricing",
+      "as_of": "2026-07-31T09:00:00Z",
+      "expires": "2026-08-31T09:00:00Z",
+      "scope": {
+        "markets": ["US"],
+        "languages": ["en-US"]
+      },
+      "provenance": {
+        "type": "publisher",
+        "evidence_urls": [
+          "https://acmecoffee.example/subscriptions/house"
+        ]
+      }
+    },
+    {
+      "id": "fact:house-subscription-price-currency",
+      "subject": "product:house-subscription",
+      "property": "https://schema.org/priceCurrency",
+      "value": "USD",
+      "statement": "The House Coffee Subscription price is denominated in USD.",
+      "status": "active",
+      "category": "pricing",
+      "as_of": "2026-07-31T09:00:00Z",
+      "expires": "2026-08-31T09:00:00Z",
+      "scope": {
+        "markets": ["US"],
+        "languages": ["en-US"]
+      },
+      "provenance": {
+        "type": "publisher",
+        "evidence_urls": [
+          "https://acmecoffee.example/subscriptions/house"
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationship:house-subscription-brand",
+      "type": "https://schema.org/brand",
+      "from": "product:house-subscription",
+      "to": "brand:acme-coffee",
+      "status": "active",
+      "as_of": "2026-07-31T09:00:00Z",
+      "provenance": {
+        "type": "publisher",
+        "evidence_urls": [
+          "https://acmecoffee.example/subscriptions/house"
+        ]
+      }
+    }
+  ]
+}
