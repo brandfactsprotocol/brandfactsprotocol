@@ -1,6 +1,6 @@
 # Brand Facts Protocol Specification
 
-**Version:** 2026-07-31 (v0.2 draft proposal)
+**Version:** 2026-07-31 (v0.2 draft)
 
 **Status:** Draft, open for comment
 
@@ -238,7 +238,7 @@ older version.
 Versions are date-based. A file declares the exact version it targets in
 `bfp_version`, and that value is constrained by the version's JSON Schema.
 
-This proposal is backwards-incompatible with 2026-07-30 because it requires
+This version is backwards-incompatible with 2026-07-30 because it requires
 stable brand IDs and machine-readable fact subjects, properties, values, and
 provenance. The 2026-07-30 specification and schema remain valid for documents
 that declare that version. Consumers SHOULD accept every version they

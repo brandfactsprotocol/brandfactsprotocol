@@ -23,6 +23,16 @@ test("the worked example satisfies schema and document rules", async () => {
   assert.deepEqual(await validateDocument(document, validateSchema), []);
 });
 
+test("the README minimal example satisfies the current schema", async () => {
+  const readme = await readFile(resolve("README.md"), "utf8");
+  const match = readme.match(/## Minimal example\s+```json\s+([\s\S]*?)```/);
+  assert.notEqual(match, null, "README must contain a JSON minimal example");
+  const document = JSON.parse(match[1]);
+  assert.equal(document.bfp_version, "2026-07-31");
+  const validateSchema = await createSchemaValidator("2026-07-31");
+  assert.deepEqual(await validateDocument(document, validateSchema), []);
+});
+
 test("the 2026-07-30 example remains validated by its declared schema", async () => {
   const document = JSON.parse(await readFile(legacyExamplePath, "utf8"));
   const validateSchema = await createSchemaValidator(document.bfp_version);
