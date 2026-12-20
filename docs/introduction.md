@@ -6,7 +6,7 @@ BFP has two parts.
 
 **The file.** A brand publishes one machine-readable file of facts about itself (products, pricing, leadership, locations, history) at a well-known location on its own domain.
 
-**The registry.** A public index of brand facts, open to any AI system. The registry mirrors every published file it finds. For a brand with no file yet, the registry reads the brand's own public pages and records facts from them. Each of those facts carries the page URL, the fetch time, and the exact text it came from.
+**The registry.** A public index of brand facts, open to any AI system. The registry mirrors every published file it finds. For a brand with no file yet, the registry reads the brand's own public pages and records facts from them. Each of those facts is the exact text from the page, with the page URL and the fetch time.
 
 BFP is a nutrition label for a brand: a standard place, a standard format, and a standard of evidence.
 

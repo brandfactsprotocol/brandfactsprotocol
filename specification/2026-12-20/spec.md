@@ -98,7 +98,7 @@ A publisher MAY include a detached JWS (RFC 7797) over the file with `signature`
 - Prefer facts with newer `as_of` dates; treat expired facts as historical.
 - Cache respecting standard HTTP headers; the file changes when `updated` changes.
 - A fetch failure is not the absence of a file.
-- Treat a published fact as the brand's statement on the record. Treat a derived fact as a reading of the brand's page on the fetch date. Attribute a derived fact to the page ("Acme's website stated on 2026-12-20 that ...").
+- Treat a published fact as the brand's statement on the record. Treat a derived fact as a reading of the brand's page on the fetch date. A derived fact is the page's own words, so quote it or attribute it to the page ("Acme's website stated on 2026-12-20: ...").
 - A record can hold published and derived facts in the same category, because a brand's file may not cover everything on its site. When a published fact and a derived fact address the same thing and disagree, use the published fact.
 - Before relying on a derived fact, a consumer MAY fetch `evidence.url` and confirm that `evidence.quote` still appears on the page.
 
@@ -150,11 +150,13 @@ Every fact in a registry record carries `origin`:
 
 ## 12. Derived facts
 
-A derived fact is a fact object (5.2) with these additional rules.
+A derived fact is a fact object (5.2) with these additional rules. The fact is the page's own text. A registry does not rewrite it.
 
 | Field | Required | Type | Description |
 |---|---|---|---|
 | `origin` | yes | string | `"derived"` |
+| `statement` | yes | string | The verbatim text from the page. MUST equal `evidence.quote` |
+| `label` | no | string | A short topic label, such as "Founding year" or "Headquarters address" (12.3) |
 | `source` | yes | string | `"brand-site"`, or a citation URL for category `claims` |
 | `evidence` | yes | object | Where the fact was read (12.1) |
 | `first_seen` | no | string | ISO 8601 date the registry first recorded the fact |
@@ -172,13 +174,21 @@ A derived fact is a fact object (5.2) with these additional rules.
 
 - `evidence.quote` MUST be a contiguous substring of the fetched page text after whitespace normalization. A registry MUST verify this in code before it serves the fact.
 - A fact with no verifiable quote MUST NOT appear in a record.
-- `statement` MUST assert only what the quote supports. It MUST NOT add a number, date, name, or qualifier that the quote does not contain.
+- `statement` MUST be identical to `evidence.quote`. A registry MUST NOT paraphrase, summarize, complete, or correct the page text.
+- The quote SHOULD be a full sentence that names its own subject. A shorter span is allowed for a specification or a standing price (for example "40% ABV").
+- Navigation text, calls to action, bare names with no description, promotions, sale prices, copyright lines, and update dates are not facts and MUST NOT appear.
 - `as_of` is the date of the most recent fetch in which the quote appeared on the page. It records that the page said this on that date.
 - When a later fetch of `evidence.url` succeeds and the quote no longer appears, the registry MUST remove the fact from the current record at its next update.
 - A derived fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry. A registry MUST refetch the page behind a derived price at least once a day.
 - A derived fact in category `claims` MUST meet section 4.2. The brand's page MUST link to the external authority, `source` MUST be that URL, and `evidence` MUST point to the brand's page. A third-party claim with no such link MUST NOT appear.
 - Marketing language is excluded under the rule in section 5.2.
 - `"source": "brand-declared"` MUST NOT be used for a derived fact. That value is reserved for facts the brand placed in its own file.
+
+### 12.3 Labels
+
+- `label` names the topic of the fact. It asserts nothing.
+- Every word in `label` MUST come from the quote, from the title of the page, or from a fixed list of generic topic words that the registry publishes. A registry MUST check this in code and MUST replace a label that fails with the category name.
+- A consumer MUST NOT treat `label` as part of the fact.
 
 ## 13. Registry operator requirements
 

@@ -12,7 +12,7 @@
     {
       "id": "founded",
       "category": "history",
-      "statement": "Acme Coffee Co. started roasting in Portland, Oregon in 2012.",
+      "statement": "We started roasting in Portland, Oregon in 2012.",
       "as_of": "2026-12-20",
       "source": "brand-site",
       "origin": "derived",
@@ -22,12 +22,13 @@
         "fetched": "2026-12-20T08:14:00Z",
         "quote": "We started roasting in Portland, Oregon in 2012.",
         "content_sha256": "4aee8d62f7cea054255349f283d60227ea648b4efd3cfefe9d9cd222a665e33b"
-      }
+      },
+      "label": "Founding year and place"
     },
     {
       "id": "house-blend-price",
       "category": "pricing",
-      "statement": "A 12 oz bag of Acme House Blend is listed at $16.00.",
+      "statement": "House Blend, 12 oz bag, $16.00.",
       "as_of": "2026-12-20",
       "source": "brand-site",
       "origin": "derived",
@@ -41,7 +42,8 @@
         "fetched": "2026-12-20T08:14:05Z",
         "quote": "House Blend, 12 oz bag, $16.00.",
         "content_sha256": "e74c5617a331d65afcc2add78d59360f245f30a79dea93f8cd48dea8bafa2062"
-      }
+      },
+      "label": "House Blend price"
     },
     {
       "id": "b-corp",
@@ -55,7 +57,8 @@
         "fetched": "2026-12-20T08:14:00Z",
         "quote": "Acme Coffee Co. is a Certified B Corporation.",
         "content_sha256": "4aee8d62f7cea054255349f283d60227ea648b4efd3cfefe9d9cd222a665e33b"
-      }
+      },
+      "label": "B Corporation certification"
     }
   ]
 }

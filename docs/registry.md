@@ -9,12 +9,12 @@ The registry is a public index of brand facts. It is open to any AI system, with
 One record per brand domain, as JSON and as Markdown. Every fact has a date, a source, and an origin.
 
 * **Published** facts are copied without change from the brand's own file at `/.well-known/brand-facts.json`.
-* **Derived** facts are read from public pages on the brand's own domain. Each one carries the page URL, the fetch time, and the verbatim text that supports it.
+* **Derived** facts are read from public pages on the brand's own domain. Each one is the verbatim text from the page, with the page URL, the fetch time, and a short topic label.
 
 ## Rules the registry follows
 
-1. No quote, no fact. A derived fact is served only after code confirms that its quote appears on the fetched page.
-2. A statement asserts only what its quote supports.
+1. The fact is the quote. A derived fact is the page's own text, word for word. The registry does not rewrite it.
+2. No quote, no fact. A derived fact is served only after code confirms that its text appears on the fetched page.
 3. Published and derived facts sit side by side, each labeled. A derived fact that restates a published fact is dropped. Where the two disagree, both are shown and the published fact is listed first.
 4. A derived fact is removed when its quote no longer appears on the page.
 5. A derived price stays for as long as it is on the page. The page is checked every day.
