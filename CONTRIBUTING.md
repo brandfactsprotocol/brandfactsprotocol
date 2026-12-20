@@ -9,7 +9,7 @@ BFP is a v0.1 draft. The most useful contributions right now:
 
 ## Process
 
-- Discussion happens in issues and [org discussions](https://github.com/orgs/brandfactsprotocol/discussions).
+- Discussion happens in issues and [repository discussions](https://github.com/brandfactsprotocol/brandfactsprotocol/discussions).
 - Spec changes require a pull request against the current draft version directory. Backwards-incompatible changes are batched into a new date-versioned directory.
 - Keep proposals concrete: a schema diff and one worked example beat a design document.
 
