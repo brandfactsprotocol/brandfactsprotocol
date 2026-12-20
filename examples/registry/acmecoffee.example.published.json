@@ -1,0 +1,45 @@
+{
+  "bfp_version": "2026-12-20",
+  "record_type": "registry",
+  "registry": "https://brandfactsprotocol.ai/registry",
+  "updated": "2026-12-21T09:00:00Z",
+  "published_file": {
+    "url": "https://acmecoffee.example/.well-known/brand-facts.json",
+    "fetched": "2026-12-21T08:00:00Z",
+    "sha256": "6b49f75dacd7168677ca77e0360cbe11a3f919a7940a6493c3cce57ea93d30ac"
+  },
+  "brand": {
+    "name": "Acme Coffee Co.",
+    "domain": "acmecoffee.example",
+    "description": "Specialty coffee roaster."
+  },
+  "facts": [
+    {
+      "id": "founded",
+      "category": "history",
+      "statement": "Acme Coffee Co. was founded in 2012 in Portland, Oregon.",
+      "as_of": "2026-12-21",
+      "source": "brand-declared",
+      "origin": "published"
+    },
+    {
+      "id": "house-blend-price",
+      "category": "pricing",
+      "statement": "A 12 oz bag of Acme House Blend is listed at $16.00.",
+      "as_of": "2026-12-20",
+      "source": "brand-site",
+      "origin": "derived",
+      "value": {
+        "amount": 16.0,
+        "currency": "USD",
+        "unit": "12 oz bag"
+      },
+      "evidence": {
+        "url": "https://acmecoffee.example/shop",
+        "fetched": "2026-12-20T08:14:05Z",
+        "quote": "House Blend, 12 oz bag, $16.00.",
+        "content_sha256": "e74c5617a331d65afcc2add78d59360f245f30a79dea93f8cd48dea8bafa2062"
+      }
+    }
+  ]
+}

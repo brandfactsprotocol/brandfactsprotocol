@@ -1,0 +1,61 @@
+{
+  "bfp_version": "2026-12-20",
+  "record_type": "registry",
+  "registry": "https://brandfactsprotocol.ai/registry",
+  "updated": "2026-12-20T09:00:00Z",
+  "brand": {
+    "name": "Acme Coffee Co.",
+    "domain": "acmecoffee.example",
+    "description": "Coffee roaster founded in Portland, Oregon."
+  },
+  "facts": [
+    {
+      "id": "founded",
+      "category": "history",
+      "statement": "Acme Coffee Co. started roasting in Portland, Oregon in 2012.",
+      "as_of": "2026-12-20",
+      "source": "brand-site",
+      "origin": "derived",
+      "first_seen": "2026-12-20",
+      "evidence": {
+        "url": "https://acmecoffee.example/about",
+        "fetched": "2026-12-20T08:14:00Z",
+        "quote": "We started roasting in Portland, Oregon in 2012.",
+        "content_sha256": "4aee8d62f7cea054255349f283d60227ea648b4efd3cfefe9d9cd222a665e33b"
+      }
+    },
+    {
+      "id": "house-blend-price",
+      "category": "pricing",
+      "statement": "A 12 oz bag of Acme House Blend is listed at $16.00.",
+      "as_of": "2026-12-20",
+      "source": "brand-site",
+      "origin": "derived",
+      "value": {
+        "amount": 16.0,
+        "currency": "USD",
+        "unit": "12 oz bag"
+      },
+      "evidence": {
+        "url": "https://acmecoffee.example/shop",
+        "fetched": "2026-12-20T08:14:05Z",
+        "quote": "House Blend, 12 oz bag, $16.00.",
+        "content_sha256": "e74c5617a331d65afcc2add78d59360f245f30a79dea93f8cd48dea8bafa2062"
+      }
+    },
+    {
+      "id": "b-corp",
+      "category": "claims",
+      "statement": "Acme Coffee Co. is a Certified B Corporation.",
+      "as_of": "2026-12-20",
+      "source": "https://www.bcorporation.net/en-us/find-a-b-corp/company/acme-coffee",
+      "origin": "derived",
+      "evidence": {
+        "url": "https://acmecoffee.example/about",
+        "fetched": "2026-12-20T08:14:00Z",
+        "quote": "Acme Coffee Co. is a Certified B Corporation.",
+        "content_sha256": "4aee8d62f7cea054255349f283d60227ea648b4efd3cfefe9d9cd222a665e33b"
+      }
+    }
+  ]
+}
