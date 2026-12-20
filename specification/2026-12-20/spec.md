@@ -99,7 +99,7 @@ A publisher MAY include a detached JWS (RFC 7797) over the file with `signature`
 - Cache respecting standard HTTP headers; the file changes when `updated` changes.
 - A fetch failure is not the absence of a file.
 - Treat a published fact as the brand's statement on the record. Treat a derived fact as a reading of the brand's page on the fetch date. Attribute a derived fact to the page ("Acme's website stated on 2026-12-20 that ...").
-- When a published fact and a derived fact cover the same category for the same brand, use the published fact.
+- A record can hold published and derived facts in the same category, because a brand's file may not cover everything on its site. When a published fact and a derived fact address the same thing and disagree, use the published fact.
 - Before relying on a derived fact, a consumer MAY fetch `evidence.url` and confirm that `evidence.quote` still appears on the page.
 
 ## 9. What BFP is not
@@ -143,7 +143,8 @@ Every fact in a registry record carries `origin`:
 ### 11.3 Precedence
 
 - A registry MUST copy every fact from a conforming published file without change.
-- When a published file contains one or more facts in a category, the record MUST NOT contain derived facts in that category.
+- Derived facts remain in the record alongside published facts. A brand's file may omit facts that its pages state, so a published fact does not remove derived facts.
+- A registry MUST NOT serve a derived fact that restates a published fact in the same record. When a derived fact and a published fact address the same thing and disagree, the registry MUST keep both, each with its `origin`, and SHOULD list the published fact first.
 - A registry MUST apply a new or changed published file within 24 hours of the fetch that finds it.
 - Publishing a conforming file is how a brand claims and corrects its record. Domain control is the authentication, as in section 3. No account with the registry is required.
 
@@ -174,7 +175,7 @@ A derived fact is a fact object (5.2) with these additional rules.
 - `statement` MUST assert only what the quote supports. It MUST NOT add a number, date, name, or qualifier that the quote does not contain.
 - `as_of` is the date of the most recent fetch in which the quote appeared on the page. It records that the page said this on that date.
 - When a later fetch of `evidence.url` succeeds and the quote no longer appears, the registry MUST remove the fact from the current record at its next update.
-- A derived fact in category `pricing` MUST carry `expires` no later than 7 days after `evidence.fetched`.
+- A derived fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry. A registry MUST refetch the page behind a derived price at least once a day.
 - A derived fact in category `claims` MUST meet section 4.2. The brand's page MUST link to the external authority, `source` MUST be that URL, and `evidence` MUST point to the brand's page. A third-party claim with no such link MUST NOT appear.
 - Marketing language is excluded under the rule in section 5.2.
 - `"source": "brand-declared"` MUST NOT be used for a derived fact. That value is reserved for facts the brand placed in its own file.
@@ -188,4 +189,4 @@ A derived fact is a fact object (5.2) with these additional rules.
 - **No paid content.** A registry MUST NOT accept payment for inclusion, for the content of a fact, or for the order of facts. Sponsored content MUST NOT appear in a record.
 - **Open access.** Records MUST be retrievable without authentication, as JSON and as Markdown, one stable URL per brand domain. A registry SHOULD also offer a bulk download and the MCP tool set of section 6.
 - **History.** A registry SHOULD keep the dated history of each fact and SHOULD expose changes per brand.
-- **Frequency.** A registry SHOULD fetch a published file at least once a day. It SHOULD refetch pages behind derived facts at a rate that matches the category: daily for `pricing`, weekly or slower for the other categories.
+- **Frequency.** A registry SHOULD fetch a published file at least once a day. It MUST refetch pages behind derived `pricing` facts at least once a day (12.2), and SHOULD refetch pages behind other derived facts weekly or more often.

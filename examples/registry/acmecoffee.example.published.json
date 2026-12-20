@@ -27,7 +27,6 @@
       "category": "pricing",
       "statement": "A 12 oz bag of Acme House Blend is listed at $16.00.",
       "as_of": "2026-12-20",
-      "expires": "2026-12-27",
       "source": "brand-site",
       "origin": "derived",
       "value": {

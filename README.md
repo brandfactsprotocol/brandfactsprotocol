@@ -25,7 +25,7 @@ Domain control is the authentication. Only the party that controls the domain ca
 
 A registry record holds one brand's facts, each labeled by origin.
 
-- `published`: copied without change from the brand's file. Always takes precedence.
+- `published`: copied without change from the brand's file. Takes precedence where the two disagree. Derived facts stay in the record for what the file does not cover.
 - `derived`: read from a public page on the brand's domain, with the page URL, fetch time, and verbatim quote. A fact with no verifiable quote is excluded.
 
 A brand claims and corrects its record by publishing a conforming file. A registry accepts no payment for inclusion, content, or order. See [docs/registry.md](docs/registry.md) and sections 11 to 13 of the [v0.2 draft](specification/2026-12-20/spec.md).

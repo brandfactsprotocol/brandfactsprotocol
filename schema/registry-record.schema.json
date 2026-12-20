@@ -256,27 +256,6 @@
                 }
               }
             }
-          },
-          {
-            "if": {
-              "properties": {
-                "origin": {
-                  "const": "derived"
-                },
-                "category": {
-                  "const": "pricing"
-                }
-              },
-              "required": [
-                "origin",
-                "category"
-              ]
-            },
-            "then": {
-              "required": [
-                "expires"
-              ]
-            }
           }
         ]
       }

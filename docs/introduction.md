@@ -17,7 +17,7 @@ BFP is a nutrition label for a brand: a standard place, a standard format, and a
 | Published | The brand, in its own file on its own domain | Domain control |
 | Derived | The registry, reading the brand's public pages | Page URL, fetch time, verbatim quote |
 
-A published fact always replaces derived facts in the same category. A derived fact with no verbatim quote from the brand's page is left out.
+Both tiers can appear in one record, because a brand's file may not cover everything on its site. Where the two disagree, the published fact is the brand's statement on the record. A derived fact with no verbatim quote from the brand's page is left out.
 
 ## What can BFP enable?
 
@@ -36,7 +36,7 @@ A published fact always replaces derived facts in the same category. A derived f
 
 **One file.** `https://brand.com/.well-known/brand-facts.json`. Domain control is the authentication: only the party controlling the domain can serve the file, so its location is the proof of who is speaking.
 
-**One registry record per brand.** Available as JSON and as Markdown at a stable URL, with no login. If the brand publishes a file, the record mirrors it. If the brand has no file, the record holds derived facts with their evidence.
+**One registry record per brand.** Available as JSON and as Markdown at a stable URL, with no login. If the brand publishes a file, the record carries every fact from it. Derived facts with their evidence fill in what the file does not cover, and make up the whole record when the brand has no file.
 
 **Claim by publishing.** A brand takes control of its record by serving a conforming file from its domain. No account is required. The registry applies the file within 24 hours.
 
