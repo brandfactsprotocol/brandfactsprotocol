@@ -36,6 +36,6 @@ One record per brand domain, as JSON and as Markdown. Every fact has a date, a s
 
 ## How the registry reads pages
 
-The registry's fetcher identifies itself with a stable user agent, honors robots.txt, and reads only pages that are public without a login. Published files are fetched daily. Pages behind derived facts are refetched daily for pricing and weekly or slower for other categories.
+The registry's fetcher identifies itself with a stable user agent, honors robots.txt, and reads only pages that are public without a login. Published files are fetched daily. Pages behind derived prices are refetched daily, and pages behind other derived facts weekly or more often.
 
 Full rules are in sections 11 to 13 of the specification.
