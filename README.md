@@ -2,7 +2,7 @@
 
 Specification and documentation for the Brand Facts Protocol (BFP).
 
-BFP is an open standard for brand facts that AI systems can read. A brand serves one machine-readable file of sourced, timestamped facts about itself from its own domain. A public registry mirrors published files and, for brands with no file yet, derives facts from the brand's own pages with a verbatim quote and page URL for every fact. AI applications, agents, and answer engines read the file or the registry record instead of reconstructing brand facts from third-party pages and training data of unknown age.
+BFP is an open standard for brand facts that AI systems can read. A brand serves one machine-readable file of sourced, timestamped facts about itself from its own domain. A public registry mirrors published files and, for brands with no file yet, records facts from the brand's own pages as verbatim quotes, each with its page URL. AI applications, agents, and answer engines read the file or the registry record instead of reconstructing brand facts from third-party pages and training data of unknown age.
 
 **Status: draft, open for comment. File format v0.1 (2026-07-30), unchanged. Registry sections v0.2 draft (2026-12-20). The registry is in development.**
 
@@ -26,7 +26,7 @@ Domain control is the authentication. Only the party that controls the domain ca
 A registry record holds one brand's facts, each labeled by origin.
 
 - `published`: copied without change from the brand's file. Takes precedence where the two disagree. Derived facts stay in the record for what the file does not cover.
-- `derived`: read from a public page on the brand's domain, with the page URL, fetch time, and verbatim quote. A fact with no verifiable quote is excluded.
+- `derived`: the verbatim text from a public page on the brand's domain, with the page URL and fetch time. The registry does not rewrite it. Text that cannot be verified on the page is excluded.
 
 A brand claims and corrects its record by publishing a conforming file. A registry accepts no payment for inclusion, content, or order. See [docs/registry.md](docs/registry.md) and sections 11 to 13 of the [v0.2 draft](specification/2026-12-20/spec.md).
 

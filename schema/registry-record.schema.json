@@ -187,6 +187,11 @@
                 "pattern": "^[a-f0-9]{64}$"
               }
             }
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
           }
         },
         "allOf": [
@@ -220,8 +225,17 @@
             },
             "else": {
               "not": {
-                "required": [
-                  "evidence"
+                "anyOf": [
+                  {
+                    "required": [
+                      "evidence"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "label"
+                    ]
+                  }
                 ]
               },
               "properties": {
@@ -260,5 +274,6 @@
         ]
       }
     }
-  }
+  },
+  "$comment": "For a derived fact, statement MUST equal evidence.quote. JSON Schema cannot express this equality; validators MUST check it in code."
 }
