@@ -24,7 +24,6 @@ One record per brand domain, as JSON and as Markdown. Every fact has a date, a s
 ## For brands
 
 * **Correct your record.** Publish a conforming file on your domain. The registry applies it within 24 hours. Domain control is the authentication, and no account is required.
-* **Remove your record.** Send a request from an address at your domain, or disallow the registry's user agent in robots.txt.
 * **Report an error.** Every record shows a corrections contact.
 
 ## For AI applications and agents
@@ -36,6 +35,6 @@ One record per brand domain, as JSON and as Markdown. Every fact has a date, a s
 
 ## How the registry reads pages
 
-The registry's fetcher identifies itself with a stable user agent, honors robots.txt, and reads only pages that are public without a login. Published files are fetched daily. Pages behind derived prices are refetched daily, and pages behind other derived facts weekly or more often.
+The registry's fetcher identifies itself with a stable user agent and reads only pages that are public without a login. Published files are fetched daily. Pages behind derived prices are refetched daily, and pages behind other derived facts weekly or more often.
 
 Full rules are in sections 11 to 13 of the specification.
