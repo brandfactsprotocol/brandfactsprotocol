@@ -24,7 +24,7 @@ Every fact in the registry is the brand's own words, taken from the brand's file
 ## Why does BFP matter?
 
 * **Brands**: a public record of your facts exists from day one. Publish a file to power it yourself. Every fact has a date and a source.
-* **AI applications and agents**: one place and one format for brand facts, Every fact is the brand's own words and links to where the brand said it. Third-party claims carry citations or are excluded.
+* **AI applications and agents**: one place and one format for brand facts. Every fact is the brand's own words and links to where the brand said it. Third-party claims carry citations or are excluded.
 * **End users**: answers grounded in dated, sourced facts.
 
 ## How it works
