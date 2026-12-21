@@ -2,30 +2,27 @@
 
 The registry is a public index of brand facts. It is open to any AI system.
 
-**Status: in development. The registry serves no records yet.**
+**Status: pilot. The registry is at [thebrandfacts.ai](https://thebrandfacts.ai/), with records for 47 brands, each as a web page and a text file.**
 
 ## What a record contains
 
-One record per brand domain, as JSON and as Markdown. Every fact has a date, a source, and an origin.
+One record per brand domain. Every fact has a date and a source.
 
-* **Published** facts are copied without change from the brand's own file at `/.well-known/brand-facts.json`.
-* **Derived** facts are read from public pages on the brand's own domain. Each one carries the page URL, the fetch time, and the verbatim text that supports it.
+Facts come from what the brand publishes: its own file at `/.well-known/brand-facts.json` when it has one, and the public pages on its own domain. Each fact carries the page URL, the date it was read, and the exact text that supports it.
+
 
 ## Rules the registry follows
 
-1. No quote, no fact. A derived fact is served only after code confirms that its quote appears on the fetched page.
+1. No quote, no fact. A fact is served only after code confirms that its quote appears on the brand's page.
 2. A statement asserts only what its quote supports.
-3. Published and derived facts sit side by side, each labeled. A derived fact that restates a published fact is dropped. Where the two disagree, both are shown and the published fact is listed first.
-4. A derived fact is removed when its quote no longer appears on the page.
-5. A derived price stays for as long as it is on the page.
-6. A third-party claim (award, ranking, certification) appears only with a link to the external authority.
+3. A fact is removed when its quote no longer appears on the page.
+4. A price stays for as long as it is on the page.
+5. A third-party claim (award, ranking, certification) appears only with a link to the external authority.
 
 ## For AI applications and agents
 
-* Attribute a published fact to the brand.
-* Attribute a derived fact to the brand's page and the fetch date.
-* Where a published fact and a derived fact disagree, use the published fact.
-* `evidence.url` and `evidence.quote` let you check a derived fact against the page yourself.
+* Attribute a fact to the brand and to the page it came from, with its date.
+* `evidence.url` and `evidence.quote` let you check a fact against the page yourself.
 
 ## How the registry reads pages
 

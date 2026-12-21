@@ -10,7 +10,7 @@ AI applications, agents, and answer engines routinely make statements about bran
 BFP defines two things:
 
 1. **The file.** A single machine-readable file of brand facts, served from the brand's own domain. Each fact is a discrete, sourced, timestamped claim. Sections 2 to 10 define the file. They are unchanged from version 2026-07-30, and a file that conforms to 2026-07-30 conforms to this version.
-2. **The registry.** A public index of brand facts. A registry mirrors each published file it finds. For a brand with no published file, a registry derives facts from the brand's own public pages and attaches the page URL, the fetch time, and the verbatim text that supports each fact. Sections 11 and 12 define registry records and derived facts.
+2. **The registry.** A public index of brand facts. Its facts come from what the brand publishes: the brand's file when there is one, and the public pages on the brand's own domain. Each fact read from a page carries the page URL, the fetch time, and the verbatim text that supports it. Sections 11 and 12 define registry records and the facts in them.
 
 ## 2. File location
 
@@ -98,9 +98,8 @@ A publisher MAY include a detached JWS (RFC 7797) over the file with `signature`
 - Prefer facts with newer `as_of` dates; treat expired facts as historical.
 - Cache respecting standard HTTP headers; the file changes when `updated` changes.
 - A fetch failure is not the absence of a file.
-- Treat a published fact as the brand's statement on the record. Treat a derived fact as a reading of the brand's page on the fetch date. Attribute a derived fact to the page ("Acme's website stated on 2026-12-20 that ...").
-- A record can hold published and derived facts in the same category, because a brand's file may not cover everything on its site. When a published fact and a derived fact address the same thing and disagree, use the published fact.
-- Before relying on a derived fact, a consumer MAY fetch `evidence.url` and confirm that `evidence.quote` still appears on the page.
+- A registry fact that carries `evidence` was read from the brand's page on the fetch date. Attribute it to the page ("Acme's website stated on 2026-12-20 that ...").
+- Before relying on such a fact, a consumer MAY fetch `evidence.url` and confirm that `evidence.quote` still appears on the page.
 
 ## 9. What BFP is not
 
@@ -120,11 +119,11 @@ A registry serves one record per brand domain. A record uses the top-level field
 |---|---|---|---|
 | `record_type` | yes | string | Always `"registry"` |
 | `registry` | yes | string | URL of the registry that serves the record |
-| `published_file` | no | object | Present when the brand serves a conforming file (11.1) |
+| `brand_file` | no | object | Present when the brand serves a conforming file (11.1) |
 
 `signature` is not used in registry records. The brand's own signature stays on the brand's own file.
 
-### 11.1 `published_file` object
+### 11.1 `brand_file` object
 
 | Field | Required | Type | Description |
 |---|---|---|---|
@@ -132,27 +131,18 @@ A registry serves one record per brand domain. A record uses the top-level field
 | `fetched` | yes | string | ISO 8601 timestamp of the registry's last successful fetch |
 | `sha256` | yes | string | SHA-256 of the file bytes as fetched |
 
-### 11.2 Fact origin
+### 11.2 Where facts come from
 
-Every fact in a registry record carries `origin`:
+- When a brand serves a conforming file, a registry includes its facts without change.
+- A registry also reads facts from public pages on the brand's own domain (section 12).
+- Publishing a conforming file is how a brand powers its own record. Domain control is the authentication, as in section 3. No account with the registry is required.
 
-- `"published"`: copied without change from the brand's file. `source` keeps the value from the file.
-- `"derived"`: extracted by the registry from a public page on the brand's domain (section 12).
+## 12. Facts read from brand pages
 
-### 11.3 Precedence
-
-- A registry MUST copy every fact from a conforming published file without change.
-- Derived facts remain in the record alongside published facts. A brand's file may omit facts that its pages state, so a published fact does not remove derived facts.
-- A registry MUST NOT serve a derived fact that restates a published fact in the same record. When a derived fact and a published fact address the same thing and disagree, the registry MUST keep both, each with its `origin`, and SHOULD list the published fact first.
-- Publishing a conforming file is how a brand claims and corrects its record. Domain control is the authentication, as in section 3. No account with the registry is required.
-
-## 12. Derived facts
-
-A derived fact is a fact object (5.2) with these additional rules.
+A fact read from a brand's page is a fact object (5.2) with these additional rules.
 
 | Field | Required | Type | Description |
 |---|---|---|---|
-| `origin` | yes | string | `"derived"` |
 | `source` | yes | string | `"brand-site"`, or a citation URL for category `claims` |
 | `evidence` | yes | object | Where the fact was read (12.1) |
 | `first_seen` | no | string | ISO 8601 date the registry first recorded the fact |
@@ -173,8 +163,8 @@ A derived fact is a fact object (5.2) with these additional rules.
 - `statement` MUST assert only what the quote supports. It MUST NOT add a number, date, name, or qualifier that the quote does not contain.
 - `as_of` is the date of the most recent fetch in which the quote appeared on the page. It records that the page said this on that date.
 - When a later fetch of `evidence.url` succeeds and the quote no longer appears, the registry MUST remove the fact from the current record at its next update.
-- A derived fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry.
-- A derived fact in category `claims` MUST meet section 4.2. The brand's page MUST link to the external authority, `source` MUST be that URL, and `evidence` MUST point to the brand's page. A third-party claim with no such link MUST NOT appear.
+- A fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry.
+- A fact in category `claims` MUST meet section 4.2. The brand's page MUST link to the external authority, `source` MUST be that URL, and `evidence` MUST point to the brand's page. A third-party claim with no such link MUST NOT appear.
 - Marketing language is excluded under the rule in section 5.2.
-- `"source": "brand-declared"` MUST NOT be used for a derived fact. That value is reserved for facts the brand placed in its own file.
+- `"source": "brand-declared"` MUST NOT be used for a fact read from a page. That value is reserved for facts the brand placed in its own file.
 
