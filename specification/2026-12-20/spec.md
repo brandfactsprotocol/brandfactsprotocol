@@ -183,7 +183,6 @@ A derived fact is a fact object (5.2) with these additional rules.
 
 - **Identification.** The registry's fetcher MUST send a stable user agent that names the registry and links to a page describing it.
 - **Access.** The fetcher MUST fetch only pages that are public without authentication.
-- **Removal.** A registry MUST remove a brand's derived facts on request from a contact at the brand's domain, and MUST stop deriving facts for that domain until the brand asks otherwise.
 - **Corrections.** A registry MUST publish a contact for corrections and MUST show it on every record.
 - **No paid content.** A registry MUST NOT accept payment for inclusion, for the content of a fact, or for the order of facts. Sponsored content MUST NOT appear in a record.
 - **Open access.** Records MUST be retrievable without authentication, as JSON and as Markdown, one stable URL per brand domain. A registry SHOULD also offer a bulk download and the MCP tool set of section 6.
