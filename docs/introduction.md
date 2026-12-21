@@ -55,5 +55,5 @@ BFP is a draft specification, open for comment. The file format is v0.1 (2026-07
 * **Publish brand facts**: write and validate your first brand-facts.json
 * **Consume brand facts**: fetch, verify, and attribute facts in your application or agent
 * **Read the specification**: full protocol details
-* **Read about the registry**: records, tiers, evidence, and corrections
+* **Read about the registry**: records, tiers and evidence
 * **Serve facts over MCP**: reference MCP server for a brand-facts file

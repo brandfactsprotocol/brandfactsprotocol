@@ -24,7 +24,6 @@ One record per brand domain, as JSON and as Markdown. Every fact has a date, a s
 ## For brands
 
 * **Correct your record.** Publish a conforming file on your domain. The registry applies it within 24 hours. Domain control is the authentication, and no account is required.
-* **Report an error.** Every record shows a corrections contact.
 
 ## For AI applications and agents
 
