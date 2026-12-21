@@ -10,7 +10,7 @@ AI applications, agents, and answer engines routinely make statements about bran
 BFP defines two things:
 
 1. **The file.** A single machine-readable file of brand facts, served from the brand's own domain. Each fact is a discrete, sourced, timestamped claim. Sections 2 to 10 define the file. They are unchanged from version 2026-07-30, and a file that conforms to 2026-07-30 conforms to this version.
-2. **The registry.** A public index of brand facts. A registry mirrors each published file it finds. For a brand with no published file, a registry derives facts from the brand's own public pages and attaches the page URL, the fetch time, and the verbatim text that supports each fact. Sections 11 to 13 define registry records, derived facts, and the rules a registry operator follows.
+2. **The registry.** A public index of brand facts. A registry mirrors each published file it finds. For a brand with no published file, a registry derives facts from the brand's own public pages and attaches the page URL, the fetch time, and the verbatim text that supports each fact. Sections 11 and 12 define registry records and derived facts.
 
 ## 2. File location
 
@@ -144,7 +144,6 @@ Every fact in a registry record carries `origin`:
 - A registry MUST copy every fact from a conforming published file without change.
 - Derived facts remain in the record alongside published facts. A brand's file may omit facts that its pages state, so a published fact does not remove derived facts.
 - A registry MUST NOT serve a derived fact that restates a published fact in the same record. When a derived fact and a published fact address the same thing and disagree, the registry MUST keep both, each with its `origin`, and SHOULD list the published fact first.
-- A registry MUST apply a new or changed published file within 24 hours of the fetch that finds it.
 - Publishing a conforming file is how a brand claims and corrects its record. Domain control is the authentication, as in section 3. No account with the registry is required.
 
 ## 12. Derived facts
@@ -174,16 +173,8 @@ A derived fact is a fact object (5.2) with these additional rules.
 - `statement` MUST assert only what the quote supports. It MUST NOT add a number, date, name, or qualifier that the quote does not contain.
 - `as_of` is the date of the most recent fetch in which the quote appeared on the page. It records that the page said this on that date.
 - When a later fetch of `evidence.url` succeeds and the quote no longer appears, the registry MUST remove the fact from the current record at its next update.
-- A derived fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry. A registry MUST refetch the page behind a derived price at least once a day.
+- A derived fact in category `pricing` stays in the record for as long as its quote appears on the page. It has no fixed expiry.
 - A derived fact in category `claims` MUST meet section 4.2. The brand's page MUST link to the external authority, `source` MUST be that URL, and `evidence` MUST point to the brand's page. A third-party claim with no such link MUST NOT appear.
 - Marketing language is excluded under the rule in section 5.2.
 - `"source": "brand-declared"` MUST NOT be used for a derived fact. That value is reserved for facts the brand placed in its own file.
 
-## 13. Registry operator requirements
-
-- **Identification.** The registry's fetcher MUST send a stable user agent that names the registry and links to a page describing it.
-- **Access.** The fetcher MUST fetch only pages that are public without authentication.
-- **No paid content.** A registry MUST NOT accept payment for inclusion, for the content of a fact, or for the order of facts. Sponsored content MUST NOT appear in a record.
-- **Open access.** Records MUST be retrievable without authentication, as JSON and as Markdown, one stable URL per brand domain. A registry SHOULD also offer a bulk download and the MCP tool set of section 6.
-- **History.** A registry SHOULD keep the dated history of each fact and SHOULD expose changes per brand.
-- **Frequency.** A registry SHOULD fetch a published file at least once a day. It MUST refetch pages behind derived `pricing` facts at least once a day (12.2), and SHOULD refetch pages behind other derived facts weekly or more often.

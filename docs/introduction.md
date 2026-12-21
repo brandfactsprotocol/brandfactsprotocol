@@ -36,13 +36,13 @@ Both tiers can appear in one record, because a brand's file may not cover everyt
 
 **One file.** `https://brand.com/.well-known/brand-facts.json`. Domain control is the authentication: only the party controlling the domain can serve the file, so its location is the proof of who is speaking.
 
-**One registry record per brand.** Available as JSON and as Markdown at a stable URL, with no login. If the brand publishes a file, the record carries every fact from it. Derived facts with their evidence fill in what the file does not cover, and make up the whole record when the brand has no file.
+**One registry record per brand.** Available as a web page and as a text file. If the brand publishes a file, the record carries every fact from it. Derived facts with their evidence fill in what the file does not cover, and make up the whole record when the brand has no file.
 
-**Claim by publishing.** A brand takes control of its record by serving a conforming file from its domain. No account is required. The registry applies the file within 24 hours.
+**Claim by publishing.** A brand takes control of its record by serving a conforming file from its domain. No account is required.
 
 **Two fact classes.** First-party facts (the brand's own affairs) come from the brand's file or the brand's pages. Third-party claims (awards, rankings, certifications) require an external citation URL or are excluded.
 
-**Open and free of paid content.** The specification is CC BY 4.0. The registry accepts no payment for inclusion, content, or order, and carries no sponsored content.
+**Open.** The specification is CC BY 4.0.
 
 **Access modes.** Any agent can fetch the static file or the registry record. The same facts can be served through a Model Context Protocol server implementing the standard BFP tool set. The brand's static file remains canonical.
 
