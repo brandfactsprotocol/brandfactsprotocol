@@ -28,29 +28,6 @@
       "type": "string",
       "format": "date-time"
     },
-    "published_file": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "url",
-        "fetched",
-        "sha256"
-      ],
-      "properties": {
-        "url": {
-          "type": "string",
-          "pattern": "^https://"
-        },
-        "fetched": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        }
-      }
-    },
     "brand": {
       "type": "object",
       "required": [
@@ -109,8 +86,7 @@
           "category",
           "statement",
           "as_of",
-          "source",
-          "origin"
+          "source"
         ],
         "properties": {
           "id": {
@@ -149,13 +125,6 @@
           "language": {
             "type": "string"
           },
-          "origin": {
-            "type": "string",
-            "enum": [
-              "published",
-              "derived"
-            ]
-          },
           "first_seen": {
             "type": "string",
             "format": "date"
@@ -193,47 +162,32 @@
           {
             "if": {
               "properties": {
-                "origin": {
-                  "const": "derived"
+                "source": {
+                  "const": "brand-site"
                 }
               },
               "required": [
-                "origin"
+                "source"
               ]
             },
             "then": {
               "required": [
                 "evidence"
-              ],
-              "properties": {
-                "source": {
-                  "anyOf": [
-                    {
-                      "const": "brand-site"
-                    },
-                    {
-                      "pattern": "^https?://"
-                    }
-                  ]
-                }
-              }
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "evidence"
+              ]
             },
-            "else": {
-              "not": {
-                "required": [
-                  "evidence"
-                ]
-              },
+            "then": {
               "properties": {
                 "source": {
-                  "anyOf": [
-                    {
-                      "const": "brand-declared"
-                    },
-                    {
-                      "pattern": "^https?://"
-                    }
-                  ]
+                  "not": {
+                    "const": "brand-declared"
+                  }
                 }
               }
             }
@@ -258,6 +212,29 @@
             }
           }
         ]
+      }
+    },
+    "brand_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "fetched",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "fetched": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     }
   }
