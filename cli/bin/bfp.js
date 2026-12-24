@@ -3,6 +3,20 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 
 const CATS = ['identity','products','pricing','leadership','locations','history','contact','claims'];
+// One GET that works on every Node from 12 up: fetch when the runtime has it, the https module when it does not.
+function get(u, headers, ms, hops) {
+  if (typeof fetch === 'function' && typeof AbortSignal !== 'undefined' && AbortSignal.timeout) return fetch(u, { headers: headers || {}, redirect: 'follow', signal: AbortSignal.timeout(ms || 40000) });
+  return new Promise((resolve, reject) => {
+    const url = new URL(String(u));
+    if (url.protocol !== 'https:') return reject(new Error('https only'));
+    const req = require('https').get(url, { headers: headers || {}, timeout: ms || 40000 }, res => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && (hops || 0) < 5) { res.resume(); return resolve(get(new URL(res.headers.location, url), headers, ms, (hops || 0) + 1)); }
+      const chunks = []; res.on('data', c => chunks.push(c)); res.on('error', reject);
+      res.on('end', () => { const text = Buffer.concat(chunks).toString('utf8'); resolve({ status: res.statusCode, ok: res.statusCode >= 200 && res.statusCode < 300, headers: { get: k => res.headers[String(k).toLowerCase()] || null }, text: async () => text, json: async () => JSON.parse(text) }); });
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout'))); req.on('error', reject);
+  });
+}
 const REPO = 'https://github.com/brandfactsprotocol/brandfactsprotocol';
 
 function validateDoc(d) {
@@ -41,7 +55,7 @@ async function load(target) {
     let base = target.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
     for (const u of [`https://${base}/.well-known/brand-facts.json`, `https://${base}/brand-facts.json`]) {
       try {
-        const r = await fetch(u, { redirect: 'follow' });
+        const r = await get(u);
         if (r.ok) return { url: u, doc: await r.json() };
       } catch (e) { /* try next */ }
     }
@@ -113,7 +127,7 @@ async function call(pathname, params, opt) {
   const headers = { accept: 'application/json', 'user-agent': 'brandfacts-cli' };
   if (key) headers.authorization = 'Bearer ' + key;
   let res;
-  try { res = await fetch(u, { headers, signal: AbortSignal.timeout(40000) }); }
+  try { res = await get(u, headers, 40000); }
   catch (e) { throw new Error('the registry could not be reached'); }
   let body = null;
   try { body = await res.json(); } catch (e) { body = null; }
