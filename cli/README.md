@@ -3,8 +3,8 @@
 Command line tool for the [Brand Facts Registry](https://thebrandfacts.ai) and the [Brand Facts Protocol](https://brandfactsprotocol.ai).
 
 ```
-npx brandfacts facts stripe.com
-npx brandfacts facts "Mobian"
+npx brandfacts stripe.com
+npx brandfacts "Mobian"
 npx brandfacts facts "AWS Quick" --product
 npx brandfacts search aws
 npx brandfacts facts stripe.com --json
@@ -16,6 +16,7 @@ Each fact is a quote from the brand's own site, with the page it was read from.
 
 | Command | What it does | Key |
 |---|---|---|
+| `bfp <domain or brand>` | Facts for one record (same as `bfp facts`) | No |
 | `bfp facts <domain or brand>` | Facts for one record | No |
 | `bfp facts <value> --include domain,ai_visibility,ad_creative` | Adds extra data to the record | Yes |
 | `bfp search <term>` | Records that match a name or domain | No |
