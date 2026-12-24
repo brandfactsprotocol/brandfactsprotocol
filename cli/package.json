@@ -1,0 +1,34 @@
+{
+  "name": "brandfacts",
+  "version": "0.2.0",
+  "description": "Brand Facts CLI. Look up structured brand facts from the Brand Facts Registry (thebrandfacts.ai) and validate brand-facts.json files. Installs the bfp and brandfacts commands.",
+  "keywords": [
+    "brand-facts-protocol",
+    "bfp",
+    "brand",
+    "facts",
+    "ai",
+    "agents",
+    "brandfacts",
+    "registry",
+    "cli"
+  ],
+  "homepage": "https://brandfactsprotocol.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandfactsprotocol/brandfactsprotocol.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "bin": {
+    "bfp": "bin/bfp.js",
+    "brandfacts": "bin/bfp.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

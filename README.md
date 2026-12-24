@@ -76,3 +76,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Spec changes go through issues and pull 
 ## License
 
 Specification and documentation: CC BY 4.0. Code and schemas: MIT.
+
+## Command line
+
+The `brandfacts` package on npm looks up records in the Brand Facts Registry and validates `brand-facts.json` files. Source: [cli/](cli/).
+
+```
+npx brandfacts facts stripe.com
+npx brandfacts search aws
+npx brandfacts validate yourbrand.com
+```
