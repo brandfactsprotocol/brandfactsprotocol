@@ -175,8 +175,10 @@ async function registry(cmd, rest) {
 
 (async () => {
   const [cmd, target] = process.argv.slice(2);
-  if (['facts', 'search', 'history', 'usage'].includes(cmd)) {
-    try { await registry(cmd, process.argv.slice(3)); }
+  // A first word that is not a command is a lookup: `brandfacts stripe.com` is `brandfacts facts stripe.com`.
+  const bare = cmd && !['facts', 'search', 'history', 'usage', 'validate', 'init', 'help', '--help', '-h'].includes(cmd) && !cmd.startsWith('-');
+  if (bare || ['facts', 'search', 'history', 'usage'].includes(cmd)) {
+    try { await registry(bare ? 'facts' : cmd, process.argv.slice(bare ? 2 : 3)); }
     catch (e) { console.error('error: ' + e.message); process.exitCode = 1; }
     return;
   }
@@ -195,6 +197,7 @@ async function registry(cmd, rest) {
     console.log(`Brand Facts Protocol CLI
 
 Usage:
+  bfp <domain|brand>           Same as bfp facts
   bfp facts <domain|brand>     Facts for one record from the Brand Facts Registry
         --product              Treat the value as a product name
         --include <list>       domain, ai_visibility, ad_creative (needs a key)
