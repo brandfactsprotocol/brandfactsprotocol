@@ -6,6 +6,7 @@ Command line tool for the [Brand Facts Registry](https://thebrandfacts.ai) and t
 npx brandfacts stripe.com
 npx brandfacts "Mobian"
 npx brandfacts facts "AWS Quick" --product
+npx brandfacts products allbirds.com
 npx brandfacts search aws
 npx brandfacts facts stripe.com --json
 ```

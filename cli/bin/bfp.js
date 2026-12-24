@@ -183,16 +183,50 @@ async function registry(cmd, rest) {
     for (const v of d.versions || []) console.log(`  v${v.version}  ${String(v.recorded_at || '').slice(0, 10)}  ${v.event}  ${v.fact_count} facts`);
     return;
   }
-  const d = await call('/v1/facts', Object.assign(params, { include: opt.include }), opt);
-  if (opt.json) console.log(JSON.stringify(d, null, 2)); else printRecord(d);
+  const products = cmd === 'products';
+  const include = products ? 'products' : opt.include;
+  // A brand that is new to the registry, or a store catalog read for the first time, takes a few seconds: ask again until it is there.
+  let d;
+  for (let i = 0; i < 6; i++) {
+    d = await call('/v1/facts', Object.assign({}, params, { include }), opt);
+    const waiting = d && (d.status === 'adding' || (d.products && d.products.status === 'reading'));
+    if (!waiting) break;
+    if (i === 0 && !opt.json) console.error(d.status === 'adding' ? `Adding ${d.record || value} to the registry...` : 'Reading the store catalog...');
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  if (opt.json) return console.log(JSON.stringify(d, null, 2));
+  if (d.status === 'adding') return console.log(d.summary || 'The record is being added. Run the command again in a few seconds.');
+  if (products) printProducts(d, opt); else printRecord(d);
+}
+
+function money(p, cur) {
+  if (p.price_min === undefined || p.price_min === null) return '';
+  const f = n => Number(n).toFixed(2);
+  return (cur || p.currency || '') + ' ' + f(p.price_min) + (p.price_max !== undefined && p.price_max !== null && Number(p.price_max) !== Number(p.price_min) ? ' to ' + f(p.price_max) : '');
+}
+function printProducts(d, opt) {
+  const c = d.products;
+  console.log(`${d.name}  ${d.record || d.domain}`);
+  if (!c || !Array.isArray(c.items)) {
+    console.log(c && c.status === 'reading' ? 'The store catalog is still being read. Run the command again in a few seconds.' : 'No store catalog on record for this brand. Catalogs come from stores that publish one.');
+    return;
+  }
+  console.log(`${c.product_count} products${c.currency ? ', ' + c.currency : ''}, read ${c.read_on}${c.store_url ? ', ' + c.store_url : ''}`);
+  const n = Math.max(1, Math.min(parseInt(opt.limit, 10) || 20, c.items.length));
+  console.log('');
+  for (const p of c.items.slice(0, n)) {
+    console.log(`${p.title}${money(p, c.currency) ? '  ' + money(p, c.currency) : ''}${p.type ? '  ' + p.type : ''}${p.available === false ? '  sold out' : ''}`);
+    if (p.source) console.log('  ' + p.source);
+  }
+  if (c.items.length > n) console.log(`\n${c.items.length - n} more in this response. Add --limit ${c.items.length} to list them, or --json for every field.`);
 }
 
 (async () => {
   const [cmd, target] = process.argv.slice(2);
   // A first word that is not a command is a lookup: `brandfacts stripe.com` is `brandfacts facts stripe.com`.
-  const bare = cmd && !['facts', 'search', 'history', 'usage', 'validate', 'init', 'help', '--help', '-h'].includes(cmd) && !cmd.startsWith('-');
-  if (bare || ['facts', 'search', 'history', 'usage'].includes(cmd)) {
-    try { await registry(bare ? 'facts' : cmd, process.argv.slice(bare ? 2 : 3)); }
+  const bare = cmd && !['facts', 'products', 'product', 'search', 'history', 'usage', 'validate', 'init', 'help', '--help', '-h'].includes(cmd) && !cmd.startsWith('-');
+  if (bare || ['facts', 'products', 'product', 'search', 'history', 'usage'].includes(cmd)) {
+    try { await registry(bare ? 'facts' : cmd === 'product' ? 'products' : cmd, process.argv.slice(bare ? 2 : 3)); }
     catch (e) { console.error('error: ' + e.message); process.exitCode = 1; }
     return;
   }
@@ -214,8 +248,10 @@ Usage:
   bfp <domain|brand>           Same as bfp facts
   bfp facts <domain|brand>     Facts for one record from the Brand Facts Registry
         --product              Treat the value as a product name
-        --include <list>       domain, ai_visibility, ad_creative (needs a key)
+        --include <list>       products (no key); domain, ai_visibility, ad_creative (need a key)
         --json                 Print the API response
+  bfp products <domain|brand>  Store catalog for a brand: products, prices, links
+        --limit <n>            Rows to list (20 by default)
   bfp search <term>            Records that match a name or domain
   bfp history <domain|brand>   Versions of a record (needs a key)
   bfp usage                    Brands used this month (needs a key)
