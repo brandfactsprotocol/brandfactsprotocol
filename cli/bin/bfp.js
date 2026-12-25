@@ -241,9 +241,9 @@ function printProducts(d, opt) {
 (async () => {
   const [cmd, target] = process.argv.slice(2);
   // A first word that is not a command is a lookup: `brandfacts stripe.com` is `brandfacts facts stripe.com`.
-  const bare = cmd && !['facts', 'products', 'product', 'search', 'history', 'usage', 'validate', 'init', 'help', '--help', '-h'].includes(cmd) && !cmd.startsWith('-');
-  if (bare || ['facts', 'products', 'product', 'search', 'history', 'usage'].includes(cmd)) {
-    try { await registry(bare ? 'facts' : cmd === 'product' ? 'products' : cmd, process.argv.slice(bare ? 2 : 3)); }
+  const bare = cmd && !['facts', 'products', 'product', 'search', 'keyword', 'history', 'usage', 'validate', 'init', 'help', '--help', '-h'].includes(cmd) && !cmd.startsWith('-');
+  if (bare || ['facts', 'products', 'product', 'search', 'keyword', 'history', 'usage'].includes(cmd)) {
+    try { await registry(bare ? 'facts' : cmd === 'product' ? 'products' : cmd === 'keyword' ? 'search' : cmd, process.argv.slice(bare ? 2 : 3)); }
     catch (e) { console.error('error: ' + e.message); process.exitCode = 1; }
     return;
   }
@@ -272,6 +272,7 @@ Usage:
   bfp products keyword <words> Store products that match the words, across all stores
         --in <domain|brand>    Search one store
   bfp search <term>            Brands by name, domain or keyword (bfp search insurance)
+  bfp keyword <words>          Same as bfp search
   bfp history <domain|brand>   Versions of a record (needs a key)
   bfp usage                    Brands used this month (needs a key)
   bfp validate <domain|file>   Validate a brand-facts.json (fetches /.well-known/brand-facts.json)
