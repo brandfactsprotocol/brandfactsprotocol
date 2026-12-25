@@ -107,8 +107,8 @@ function parseArgs(list) {
     const a = list[i];
     if (a === '--json') opt.json = true;
     else if (a === '--brand' || a === '--product' || a === '--domain') opt.by = a.slice(2);
-    else if (a === '--include' || a === '--limit' || a === '--version' || a === '--key' || a === '--in' || a === '--store') opt[a.slice(2)] = list[++i];
-    else if (a.startsWith('--include=') || a.startsWith('--limit=') || a.startsWith('--version=') || a.startsWith('--key=') || a.startsWith('--in=') || a.startsWith('--store=')) { const k = a.slice(2, a.indexOf('=')); opt[k] = a.slice(a.indexOf('=') + 1); }
+    else if (a === '--include' || a === '--limit' || a === '--version' || a === '--key' || a === '--in' || a === '--store' || a === '--page') opt[a.slice(2)] = list[++i];
+    else if (a.startsWith('--include=') || a.startsWith('--limit=') || a.startsWith('--version=') || a.startsWith('--key=') || a.startsWith('--in=') || a.startsWith('--store=') || a.startsWith('--page=')) { const k = a.slice(2, a.indexOf('=')); opt[k] = a.slice(a.indexOf('=') + 1); }
     else pos.push(a);
   }
   return { pos, opt };
@@ -168,28 +168,32 @@ async function registry(cmd, rest) {
   }
   if (!value) throw new Error(`give a ${cmd === 'search' ? 'search term' : 'domain, brand name or product name'}`);
   if (cmd === 'search') {
-    const d = await call('/v1/search', { q: value, limit: opt.limit }, opt);
+    const pg = paging(opt, 10);
+    const d = await call('/v1/search', { q: value, limit: pg.limit, offset: pg.offset || undefined }, opt);
     if (opt.json) return console.log(JSON.stringify(d, null, 2));
-    if (!d.results || !d.results.length) return console.log('No record matches.');
+    if (!d.results || !d.results.length) return console.log(pg.offset ? 'No more results.' : 'No record matches.');
     for (const r of d.results) {
       console.log(`${r.name}  ${r.record || r.domain}  ${r.type}${r.parent && r.parent.name ? ' of ' + r.parent.name : ''}`);
       if (r.summary) console.log('  ' + r.summary);
       if (r.page) console.log('  ' + r.page);
     }
+    more(d, pg, d.total, `brandfacts search ${value}`);
     return;
   }
   // `products keyword <words>` searches store products by keyword. `products <brand>` lists one store's catalog.
   if (cmd === 'products' && /^(keyword|search|find)$/i.test(pos[0] || '')) {
     const q = pos.slice(1).join(' ').trim();
     if (!q) throw new Error('give the words to search for, for example: brandfacts products keyword wool slippers');
-    const d = await call('/v1/products', { q, brand: opt.in || opt.store, limit: opt.limit }, opt);
+    const pg = paging(opt, 20);
+    const d = await call('/v1/products', { q, brand: opt.in || opt.store, limit: pg.limit, offset: pg.offset || undefined }, opt);
     if (opt.json) return console.log(JSON.stringify(d, null, 2));
-    if (!d.results || !d.results.length) return console.log('No product matches.');
+    if (!d.results || !d.results.length) return console.log(pg.offset ? 'No more results.' : 'No product matches.');
     console.log(`${d.matches} matches for "${d.query}"${d.brand ? ' at ' + d.brand : ''}\n`);
     for (const p of d.results) {
       console.log(`${p.title}  ${p.brand}${money(p, p.currency) ? '  ' + money(p, p.currency) : ''}${p.type ? '  ' + p.type : ''}${p.available === false ? '  sold out' : ''}`);
       if (p.source) console.log('  ' + p.source);
     }
+    more(d, pg, null, `brandfacts products keyword ${q}${opt.in || opt.store ? ' --in "' + (opt.in || opt.store) + '"' : ''}`);
     return;
   }
   const by = lookupParam(value, opt.by);
@@ -217,6 +221,17 @@ async function registry(cmd, rest) {
   if (products) printProducts(d, opt); else printRecord(d);
 }
 
+// --limit sets the page size (50 at most) and --page picks the page.
+function paging(opt, def) {
+  const limit = Math.max(1, Math.min(parseInt(opt.limit, 10) || def, 50));
+  const page = Math.max(1, parseInt(opt.page, 10) || 1);
+  return { limit, page, offset: (page - 1) * limit };
+}
+function more(d, pg, total, cmd) {
+  const from = pg.offset + 1, to = pg.offset + d.results.length;
+  const has = d.next_offset !== undefined && d.next_offset !== null;
+  console.log(`\nShowing ${from} to ${to}${total ? ' of ' + total : ''}.${has ? ` Next page: ${cmd}${pg.limit !== 10 && pg.limit !== 20 ? ' --limit ' + pg.limit : ''} --page ${pg.page + 1}` : ''}`);
+}
 function money(p, cur) {
   if (p.price_min === undefined || p.price_min === null) return '';
   const f = n => Number(n).toFixed(2);
@@ -274,6 +289,7 @@ Usage:
         --in <domain|brand>    Search one store
   bfp search <term>            Brands by name, domain or keyword (bfp search insurance)
   bfp keyword <words>          Same as bfp search
+        --limit <n> --page <n> Page size (50 at most) and page number, for search and products keyword
   bfp history <domain|brand>   Versions of a record (needs a key)
   bfp usage                    Brands used this month (needs a key)
   bfp validate <domain|file>   Validate a brand-facts.json (fetches /.well-known/brand-facts.json)
