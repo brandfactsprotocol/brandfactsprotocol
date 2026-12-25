@@ -107,8 +107,8 @@ function parseArgs(list) {
     const a = list[i];
     if (a === '--json') opt.json = true;
     else if (a === '--brand' || a === '--product' || a === '--domain') opt.by = a.slice(2);
-    else if (a === '--include' || a === '--limit' || a === '--version' || a === '--key') opt[a.slice(2)] = list[++i];
-    else if (a.startsWith('--include=') || a.startsWith('--limit=') || a.startsWith('--version=') || a.startsWith('--key=')) { const k = a.slice(2, a.indexOf('=')); opt[k] = a.slice(a.indexOf('=') + 1); }
+    else if (a === '--include' || a === '--limit' || a === '--version' || a === '--key' || a === '--in' || a === '--store') opt[a.slice(2)] = list[++i];
+    else if (a.startsWith('--include=') || a.startsWith('--limit=') || a.startsWith('--version=') || a.startsWith('--key=') || a.startsWith('--in=') || a.startsWith('--store=')) { const k = a.slice(2, a.indexOf('=')); opt[k] = a.slice(a.indexOf('=') + 1); }
     else pos.push(a);
   }
   return { pos, opt };
@@ -171,7 +171,24 @@ async function registry(cmd, rest) {
     const d = await call('/v1/search', { q: value, limit: opt.limit }, opt);
     if (opt.json) return console.log(JSON.stringify(d, null, 2));
     if (!d.results || !d.results.length) return console.log('No record matches.');
-    for (const r of d.results) console.log(`${r.name}  ${r.record || r.domain}  ${r.type}${r.parent && r.parent.name ? ' of ' + r.parent.name : ''}`);
+    for (const r of d.results) {
+      console.log(`${r.name}  ${r.record || r.domain}  ${r.type}${r.parent && r.parent.name ? ' of ' + r.parent.name : ''}`);
+      if (r.match === 'facts' && r.summary) console.log('  ' + r.summary);
+    }
+    return;
+  }
+  // `products keyword <words>` searches store products by keyword. `products <brand>` lists one store's catalog.
+  if (cmd === 'products' && /^(keyword|search|find)$/i.test(pos[0] || '')) {
+    const q = pos.slice(1).join(' ').trim();
+    if (!q) throw new Error('give the words to search for, for example: brandfacts products keyword wool slippers');
+    const d = await call('/v1/products', { q, brand: opt.in || opt.store, limit: opt.limit }, opt);
+    if (opt.json) return console.log(JSON.stringify(d, null, 2));
+    if (!d.results || !d.results.length) return console.log('No product matches.');
+    console.log(`${d.matches} matches for "${d.query}"${d.brand ? ' at ' + d.brand : ''}\n`);
+    for (const p of d.results) {
+      console.log(`${p.title}  ${p.brand}${money(p, p.currency) ? '  ' + money(p, p.currency) : ''}${p.type ? '  ' + p.type : ''}${p.available === false ? '  sold out' : ''}`);
+      if (p.source) console.log('  ' + p.source);
+    }
     return;
   }
   const by = lookupParam(value, opt.by);
@@ -252,7 +269,9 @@ Usage:
         --json                 Print the API response
   bfp products <domain|brand>  Store catalog for a brand: products, prices, links
         --limit <n>            Rows to list (20 by default)
-  bfp search <term>            Records that match a name or domain
+  bfp products keyword <words> Store products that match the words, across all stores
+        --in <domain|brand>    Search one store
+  bfp search <term>            Brands by name, domain or keyword (bfp search insurance)
   bfp history <domain|brand>   Versions of a record (needs a key)
   bfp usage                    Brands used this month (needs a key)
   bfp validate <domain|file>   Validate a brand-facts.json (fetches /.well-known/brand-facts.json)

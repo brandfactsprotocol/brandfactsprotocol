@@ -7,6 +7,8 @@ npx brandfacts stripe.com
 npx brandfacts "Mobian"
 npx brandfacts facts "AWS Quick" --product
 npx brandfacts products allbirds.com
+npx brandfacts products keyword wool slippers
+npx brandfacts search insurance
 npx brandfacts search aws
 npx brandfacts facts stripe.com --json
 ```
@@ -20,7 +22,8 @@ Each fact is a quote from the brand's own site, with the page it was read from.
 | `bfp <domain or brand>` | Facts for one record (same as `bfp facts`) | No |
 | `bfp facts <domain or brand>` | Facts for one record | No |
 | `bfp facts <value> --include domain,ai_visibility,ad_creative` | Adds extra data to the record | Yes |
-| `bfp search <term>` | Records that match a name or domain | No |
+| `bfp products keyword <words>` | Store products that match the words; `--in <brand>` searches one store | No |
+| `bfp search <term>` | Brands by name, domain or keyword | No |
 | `bfp history <domain or brand>` | Versions of a record | Yes |
 | `bfp usage` | Brands used this month | Yes |
 | `bfp validate <domain or file>` | Validates a brand-facts.json | No |
