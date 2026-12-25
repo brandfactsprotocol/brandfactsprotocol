@@ -1,6 +1,6 @@
 {
   "name": "brandfacts",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Brand Facts CLI. Look up structured brand facts from the Brand Facts Registry (thebrandfacts.ai) and validate brand-facts.json files. Installs the bfp and brandfacts commands.",
   "keywords": [
     "brand-facts-protocol",
