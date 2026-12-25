@@ -173,7 +173,8 @@ async function registry(cmd, rest) {
     if (!d.results || !d.results.length) return console.log('No record matches.');
     for (const r of d.results) {
       console.log(`${r.name}  ${r.record || r.domain}  ${r.type}${r.parent && r.parent.name ? ' of ' + r.parent.name : ''}`);
-      if (r.match === 'facts' && r.summary) console.log('  ' + r.summary);
+      if (r.summary) console.log('  ' + r.summary);
+      if (r.page) console.log('  ' + r.page);
     }
     return;
   }
