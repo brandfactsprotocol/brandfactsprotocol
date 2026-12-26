@@ -2,7 +2,7 @@
 
 The registry is a public index of brand facts. It is open to any AI system.
 
-**Status: pilot. The registry is at [thebrandfacts.ai](https://thebrandfacts.ai/), with records for 47 brands, each as a web page and a text file.**
+**The registry is live at [thebrandfacts.ai](https://thebrandfacts.ai/). Every brand in it has a web page and a text file.**
 
 ## What a record contains
 
