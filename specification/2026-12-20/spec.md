@@ -105,7 +105,7 @@ A publisher MAY include a detached JWS (RFC 7797) over the file with `signature`
 
 - Not a content index (that is a sitemap, or llms.txt).
 - Not advertising inventory declaration (that is ads.txt).
-- Not a ranking signal and not a guarantee any consumer uses the file.
+- Not a ranking signal.
 
 ## 10. Versioning
 
