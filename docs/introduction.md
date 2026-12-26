@@ -43,7 +43,7 @@ Every fact in the registry is the brand's own words, taken from the brand's file
 
 ## Status
 
-BFP is a draft specification, open for comment. The file format is v0.1 (2026-07-30) and is unchanged. The registry sections are a v0.2 draft (2026-12-20). The registry is a pilot at [thebrandfacts.ai](https://thebrandfacts.ai/), with records for 47 brands. Nothing here guarantees that any given AI system consumes the file or the registry today.
+The specification is open for comment on [GitHub](https://github.com/brandfactsprotocol/brandfactsprotocol), and each version carries its date. The registry is live at [thebrandfacts.ai](https://thebrandfacts.ai/), with a web page and a text file for every brand in it.
 
 ## Start building
 
